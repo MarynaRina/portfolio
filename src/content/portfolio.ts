@@ -91,7 +91,7 @@ export const prices: Price[] = [
       'Одна сторінка: чим ви займаєтесь, скільки це коштує і як записатись.',
       'Jedna strona: czym się zajmujesz, ile to kosztuje i jak się umówić.',
     ),
-    from: 500,
+    from: 300,
   },
   {
     title: l('Business website', 'Сайт для бізнесу', 'Strona firmowa'),
@@ -100,7 +100,7 @@ export const prices: Price[] = [
       '4–6 сторінок: послуги, ціни, галерея, контакти. Чудово виглядає на телефоні.',
       '4–6 podstron: usługi, ceny, galeria, kontakt. Świetnie wygląda na telefonie.',
     ),
-    from: 1200,
+    from: 700,
   },
   {
     title: l('Simple bot', 'Простий бот', 'Prosty bot'),
@@ -109,7 +109,7 @@ export const prices: Price[] = [
       'Відповідає на типові питання та збирає заявки від клієнтів.',
       'Odpowiada na typowe pytania i zbiera zgłoszenia od klientów.',
     ),
-    from: 300,
+    from: 150,
   },
   {
     title: l('Booking or payment bot', 'Бот із записом або оплатою', 'Bot z rezerwacją lub płatnością'),
@@ -118,7 +118,7 @@ export const prices: Price[] = [
       'Вільні години, нагадування клієнтам, миттєві сповіщення вам.',
       'Wolne terminy, przypomnienia dla klientów, natychmiastowe powiadomienia dla Ciebie.',
     ),
-    from: 800,
+    from: 400,
     note: l('Great for salons', 'Ідеально для салонів', 'Idealny dla salonów'),
   },
   {
@@ -128,7 +128,7 @@ export const prices: Price[] = [
       'Android на Kotlin або Android та iOS разом на React Native.',
       'Android w Kotlinie albo Android i iOS razem w React Native.',
     ),
-    from: 2500,
+    from: 1500,
   },
   {
     title: l('Fixes and improvements', 'Правки та доопрацювання', 'Poprawki i ulepszenia'),
@@ -137,7 +137,7 @@ export const prices: Price[] = [
       'Баги, нові функції або проєкт, який хтось не закінчив.',
       'Błędy, nowe funkcje albo projekt, którego ktoś nie dokończył.',
     ),
-    from: 80,
+    from: 50,
   },
 ]
 

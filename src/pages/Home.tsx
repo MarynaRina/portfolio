@@ -38,8 +38,12 @@ export function Home() {
     <div className="home">
       <header className="nav">
         <div className="nav-inner">
-          <button className="nav-logo" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            maryna<span>.</span>
+          <button
+            className="nav-logo"
+            aria-label="Maryna"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          >
+            m
           </button>
           <nav>
             <button onClick={() => scrollToAnchor('work')}>{t(copy.navWork)}</button>

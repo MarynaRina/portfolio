@@ -113,8 +113,8 @@ h3 {
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 32px;
-  padding: 8px 8px 8px 24px;
+  gap: 28px;
+  padding: 8px;
   border-radius: 999px;
   background: rgb(244 241 234 / 0.82);
   backdrop-filter: blur(14px);
@@ -123,13 +123,35 @@ h3 {
 }
 
 .nav-logo {
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding-bottom: 3px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "Instrument Serif", serif;
+  font-style: italic;
+  font-size: 29px;
+  line-height: 1;
+  transition: transform 0.2s ease;
 }
 
-.nav-logo span {
-  color: var(--accent);
+.nav-logo::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  bottom: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.nav-logo:hover {
+  transform: rotate(-8deg);
 }
 
 .nav nav {
@@ -1979,7 +2001,6 @@ h3 {
 
   .nav-inner {
     gap: 12px;
-    padding-left: 18px;
   }
 
   .nav-cta {
