@@ -228,7 +228,6 @@ export function Home() {
 
       <footer className="home-footer container">
         <span>© 2026 {t(copy.footerName)}</span>
-        <span>{t(copy.footerNote)}</span>
       </footer>
     </div>
   )

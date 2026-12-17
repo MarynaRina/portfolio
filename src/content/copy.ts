@@ -68,11 +68,6 @@ export const copy = {
   ),
 
   footerName: l('Maryna', 'Марина', 'Maryna'),
-  footerNote: l(
-    'Demo businesses are fictional. Photos from Unsplash.',
-    'Демо-бізнеси вигадані. Фото з Unsplash.',
-    'Firmy w demo są fikcyjne. Zdjęcia z Unsplash.',
-  ),
 
   demoBack: l('← Back to portfolio', '← До портфоліо', '← Wróć do portfolio'),
   demoBadge: l('Demo project · fictional business', 'Демо-проєкт · вигаданий бізнес', 'Projekt demo · fikcyjna firma'),

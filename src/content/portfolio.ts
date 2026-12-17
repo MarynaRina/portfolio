@@ -2,7 +2,7 @@ import { l, type Localized } from '../language'
 import type { Page } from '../navigation'
 
 export const contacts = {
-  telegram: '',
+  telegram: '@riinqq',
   whatsapp: '',
 }
 
