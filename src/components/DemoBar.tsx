@@ -1,15 +1,16 @@
-import { useGo } from '../navigation'
+import { copy } from '../content/copy'
+import { useApp } from '../navigation'
 
 export function DemoBar() {
-  const go = useGo()
+  const { go, t } = useApp()
   return (
     <div className="demo-bar">
       <button className="demo-bar-back" onClick={() => go('home', 'work')}>
-        ← Back to portfolio
+        {t(copy.demoBack)}
       </button>
-      <span className="demo-bar-badge">Demo project · fictional business</span>
+      <span className="demo-bar-badge">{t(copy.demoBadge)}</span>
       <button className="demo-bar-cta" onClick={() => go('home', 'contact')}>
-        I want one like this
+        {t(copy.demoCta)}
       </button>
     </div>
   )

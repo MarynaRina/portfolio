@@ -144,6 +144,7 @@ export function Barber() {
       <DemoBar />
       <div
         className="barber"
+        lang="en"
         style={{
           backgroundImage: `linear-gradient(180deg, rgb(10 9 8 / 0.8), rgb(10 9 8 / 0.95)), url(${asset('photos/barbershop.jpg')})`,
         }}

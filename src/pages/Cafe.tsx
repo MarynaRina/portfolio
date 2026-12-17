@@ -51,7 +51,7 @@ export function Cafe() {
   return (
     <>
       <DemoBar />
-      <div className="cafe">
+      <div className="cafe" lang="en">
         <header
           className="cafe-hero"
           style={{

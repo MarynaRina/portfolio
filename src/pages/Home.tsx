@@ -1,9 +1,13 @@
 import { asset } from '../assets'
+import { LanguageSwitch } from '../components/LanguageSwitch'
 import { useReveal } from '../components/useReveal'
+import { copy } from '../content/copy'
 import { audiences, contacts, faq, prices, process, work, type WorkItem } from '../content/portfolio'
-import { scrollToAnchor, useGo } from '../navigation'
+import { scrollToAnchor, useApp } from '../navigation'
 
 function Visual({ item }: { item: WorkItem }) {
+  const { t } = useApp()
+  const alt = `${item.name} ${t(copy.previewAlt)}`
   if (item.device === 'browser') {
     return (
       <div className="frame-browser">
@@ -13,19 +17,19 @@ function Visual({ item }: { item: WorkItem }) {
           <i />
           <span>{item.name}</span>
         </div>
-        <img src={asset(item.image)} alt={`${item.name} preview`} loading="lazy" />
+        <img src={asset(item.image)} alt={alt} loading="lazy" />
       </div>
     )
   }
   return (
     <div className="frame-phone">
-      <img src={asset(item.image)} alt={`${item.name} preview`} loading="lazy" />
+      <img src={asset(item.image)} alt={alt} loading="lazy" />
     </div>
   )
 }
 
 export function Home() {
-  const go = useGo()
+  const { go, t } = useApp()
   useReveal()
   const telegram = contacts.telegram.replace(/^@/, '')
   const whatsapp = contacts.whatsapp.replace(/\D/g, '')
@@ -38,12 +42,13 @@ export function Home() {
             maryna<span>.</span>
           </button>
           <nav>
-            <button onClick={() => scrollToAnchor('work')}>Work</button>
-            <button onClick={() => scrollToAnchor('pricing')}>Pricing</button>
-            <button onClick={() => scrollToAnchor('process')}>Process</button>
+            <button onClick={() => scrollToAnchor('work')}>{t(copy.navWork)}</button>
+            <button onClick={() => scrollToAnchor('pricing')}>{t(copy.navPricing)}</button>
+            <button onClick={() => scrollToAnchor('process')}>{t(copy.navProcess)}</button>
           </nav>
+          <LanguageSwitch />
           <button className="nav-cta" onClick={() => scrollToAnchor('contact')}>
-            Start a project
+            {t(copy.navCta)}
           </button>
         </div>
       </header>
@@ -52,27 +57,25 @@ export function Home() {
         <div className="hero-copy">
           <span className="status">
             <i />
-            Taking on new projects
+            {t(copy.status)}
           </span>
           <h1>
-            Websites that turn visitors into <em>booked clients.</em>
+            {t(copy.heroBefore)}
+            <em>{t(copy.heroEmphasis)}</em>
           </h1>
-          <p className="hero-lead">
-            I’m Maryna. I design and build websites, booking bots and mobile apps for salons, barbershops, cafés and
-            other small businesses.
-          </p>
+          <p className="hero-lead">{t(copy.heroLead)}</p>
           <div className="hero-actions">
             <button className="button button-accent" onClick={() => scrollToAnchor('work')}>
-              See the work
+              {t(copy.heroPrimary)}
             </button>
             <button className="button button-outline" onClick={() => scrollToAnchor('contact')}>
-              Start a project
+              {t(copy.heroSecondary)}
             </button>
           </div>
           <ul className="hero-points">
-            <li>Price agreed before we start</li>
-            <li>You see progress as I work</li>
-            <li>You talk directly to me</li>
+            {copy.heroPoints.map((point) => (
+              <li key={point.en}>{t(point)}</li>
+            ))}
           </ul>
         </div>
         <div className="hero-visual" aria-hidden="true">
@@ -89,7 +92,7 @@ export function Home() {
             <img src={asset('previews/barber.jpg')} alt="" />
           </div>
           <div className="mock-chip">
-            <b>✓</b> Booked · Today 14:30
+            <b>✓</b> {t(copy.chip)}
           </div>
         </div>
       </section>
@@ -98,7 +101,7 @@ export function Home() {
         <div className="marquee-track">
           {[...audiences, ...audiences].map((name, index) => (
             <span key={index}>
-              {name}
+              {t(name)}
               <b>✦</b>
             </span>
           ))}
@@ -107,11 +110,12 @@ export function Home() {
 
       <section className="section container" id="work">
         <div className="section-head" data-reveal>
-          <span className="kicker">Selected work</span>
+          <span className="kicker">{t(copy.workKicker)}</span>
           <h2>
-            Three demos you can <em>actually use.</em>
+            {t(copy.workBefore)}
+            <em>{t(copy.workEmphasis)}</em>
           </h2>
-          <p>Fictional businesses, real working features. Click, book, order and see how it feels.</p>
+          <p>{t(copy.workLead)}</p>
         </div>
         <div className="work-list">
           {work.map((item, index) => (
@@ -121,17 +125,17 @@ export function Home() {
               </div>
               <div className="work-copy">
                 <span className="work-index">
-                  0{index + 1} — {item.kind}
+                  0{index + 1} — {t(item.kind)}
                 </span>
                 <h3>{item.name}</h3>
-                <p>{item.description}</p>
+                <p>{t(item.description)}</p>
                 <ul className="tags">
                   {item.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
+                    <li key={tag.en}>{t(tag)}</li>
                   ))}
                 </ul>
                 <button className="button button-dark" data-page={item.page} onClick={() => go(item.page)}>
-                  Open live demo <span>↗</span>
+                  {t(copy.openDemo)} <span>↗</span>
                 </button>
               </div>
             </article>
@@ -142,20 +146,21 @@ export function Home() {
       <section className="pricing" id="pricing">
         <div className="container">
           <div className="section-head" data-reveal>
-            <span className="kicker">Pricing</span>
+            <span className="kicker">{t(copy.pricingKicker)}</span>
             <h2>
-              Clear prices, <em>no surprises.</em>
+              {t(copy.pricingBefore)}
+              <em>{t(copy.pricingEmphasis)}</em>
             </h2>
-            <p>Starting prices in Polish złoty. You get the exact price before any work begins.</p>
+            <p>{t(copy.pricingLead)}</p>
           </div>
           <div className="price-grid">
             {prices.map((price) => (
-              <div key={price.title} className={price.note ? 'price-card featured' : 'price-card'} data-reveal>
-                {price.note && <span className="price-note">{price.note}</span>}
-                <h3>{price.title}</h3>
-                <p>{price.description}</p>
+              <div key={price.title.en} className={price.note ? 'price-card featured' : 'price-card'} data-reveal>
+                {price.note && <span className="price-note">{t(price.note)}</span>}
+                <h3>{t(price.title)}</h3>
+                <p>{t(price.description)}</p>
                 <div className="price-value">
-                  <small>from</small> {price.from} <small>PLN</small>
+                  <small>{t(copy.from)}</small> {price.from} <small>{t(copy.currency)}</small>
                 </div>
               </div>
             ))}
@@ -165,17 +170,18 @@ export function Home() {
 
       <section className="section container" id="process">
         <div className="section-head" data-reveal>
-          <span className="kicker">Process</span>
+          <span className="kicker">{t(copy.processKicker)}</span>
           <h2>
-            Simple from the <em>first message.</em>
+            {t(copy.processBefore)}
+            <em>{t(copy.processEmphasis)}</em>
           </h2>
         </div>
         <ol className="process">
           {process.map((step, index) => (
-            <li key={step.title} data-reveal>
+            <li key={step.title.en} data-reveal>
               <span className="process-number">0{index + 1}</span>
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
+              <h3>{t(step.title)}</h3>
+              <p>{t(step.description)}</p>
             </li>
           ))}
         </ol>
@@ -183,16 +189,17 @@ export function Home() {
 
       <section className="section container faq-section">
         <div className="section-head" data-reveal>
-          <span className="kicker">Questions</span>
+          <span className="kicker">{t(copy.faqKicker)}</span>
           <h2>
-            Good to <em>know.</em>
+            {t(copy.faqBefore)}
+            <em>{t(copy.faqEmphasis)}</em>
           </h2>
         </div>
         <div className="faq" data-reveal>
           {faq.map((item) => (
-            <details key={item.question}>
-              <summary>{item.question}</summary>
-              <p>{item.answer}</p>
+            <details key={item.question.en}>
+              <summary>{t(item.question)}</summary>
+              <p>{t(item.answer)}</p>
             </details>
           ))}
         </div>
@@ -200,30 +207,28 @@ export function Home() {
 
       <section className="contact container" id="contact" data-reveal>
         <h2>
-          Have a project <em>in mind?</em>
+          {t(copy.contactBefore)}
+          <em>{t(copy.contactEmphasis)}</em>
         </h2>
-        <p>
-          Tell me a few words about your business. I’ll tell you for free what you actually need and what it will
-          cost.
-        </p>
+        <p>{t(copy.contactText)}</p>
         <div className="contact-actions">
           {telegram && (
             <a className="button button-light" href={`https://t.me/${telegram}`} target="_blank" rel="noreferrer">
-              Message on Telegram
+              {t(copy.telegramButton)}
             </a>
           )}
           {whatsapp && (
             <a className="button button-light" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">
-              Message on WhatsApp
+              {t(copy.whatsappButton)}
             </a>
           )}
-          {!telegram && !whatsapp && <span className="contact-soon">Contact links are coming soon</span>}
+          {!telegram && !whatsapp && <span className="contact-soon">{t(copy.contactSoon)}</span>}
         </div>
       </section>
 
       <footer className="home-footer container">
-        <span>© 2026 Maryna</span>
-        <span>Demo businesses are fictional. Photos from Unsplash.</span>
+        <span>© 2026 {t(copy.footerName)}</span>
+        <span>{t(copy.footerNote)}</span>
       </footer>
     </div>
   )

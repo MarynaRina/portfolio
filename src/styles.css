@@ -148,6 +148,28 @@ h3 {
   color: var(--ink);
 }
 
+.language-switch {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgb(20 18 16 / 0.07);
+}
+
+.language-switch button {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.language-switch button.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
 .nav-cta {
   padding: 11px 20px;
   border-radius: 999px;
@@ -1956,8 +1978,16 @@ h3 {
   }
 
   .nav-inner {
-    gap: 18px;
-    padding-left: 20px;
+    gap: 12px;
+    padding-left: 18px;
+  }
+
+  .nav-cta {
+    padding: 10px 15px;
+  }
+
+  .language-switch button {
+    padding: 6px 8px;
   }
 
   .hero {

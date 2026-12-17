@@ -1,3 +1,4 @@
+import { l, type Localized } from '../language'
 import type { Page } from '../navigation'
 
 export const contacts = {
@@ -8,9 +9,9 @@ export const contacts = {
 export type WorkItem = {
   page: Exclude<Page, 'home'>
   name: string
-  kind: string
-  description: string
-  tags: string[]
+  kind: Localized
+  description: Localized
+  tags: Localized[]
   image: string
   device: 'browser' | 'phone'
 }
@@ -19,105 +20,201 @@ export const work: WorkItem[] = [
   {
     page: 'salon',
     name: 'Lumi Studio',
-    kind: 'Beauty salon website',
-    description:
+    kind: l('Beauty salon website', 'Сайт салону краси', 'Strona salonu beauty'),
+    description: l(
       'Services, prices, a gallery and online booking. Clients pick a time themselves instead of texting back and forth.',
-    tags: ['Website', 'Online booking', 'Mobile-first'],
+      'Послуги, ціни, галерея та онлайн-запис. Клієнти самі обирають час і не переписуються з вами по сто разів.',
+      'Usługi, ceny, galeria i rezerwacja online. Klienci sami wybierają termin, bez wymiany wiadomości w kółko.',
+    ),
+    tags: [
+      l('Website', 'Сайт', 'Strona'),
+      l('Online booking', 'Онлайн-запис', 'Rezerwacja online'),
+      l('Mobile-first', 'Для телефонів', 'Na telefony'),
+    ],
     image: 'previews/salon.jpg',
     device: 'browser',
   },
   {
     page: 'barber',
     name: 'Oskar Barber',
-    kind: 'Booking bot',
-    description:
+    kind: l('Booking bot', 'Бот для запису', 'Bot do rezerwacji'),
+    description: l(
       'A chat bot that books a haircut in a few taps and drops it straight into the owner’s schedule, day and night.',
-    tags: ['Telegram bot', 'Booking', 'Owner dashboard'],
+      'Чат-бот записує на стрижку за кілька дотиків і одразу додає запис у розклад власника, вдень і вночі.',
+      'Czat-bot umawia na strzyżenie w kilka kliknięć i od razu dodaje wizytę do grafiku właściciela, w dzień i w nocy.',
+    ),
+    tags: [
+      l('Telegram bot', 'Telegram-бот', 'Bot na Telegramie'),
+      l('Booking', 'Запис', 'Rezerwacje'),
+      l('Owner dashboard', 'Панель власника', 'Panel właściciela'),
+    ],
     image: 'previews/barber.jpg',
     device: 'phone',
   },
   {
     page: 'cafe',
     name: 'Ziarno',
-    kind: 'QR menu for a café',
-    description:
+    kind: l('QR menu for a café', 'QR-меню для кав’ярні', 'Menu QR dla kawiarni'),
+    description: l(
       'Guests scan a code on the table, browse the menu with photos and order from their phone. No app to install.',
-    tags: ['Web app', 'QR menu', 'Ordering'],
+      'Гість сканує код на столику, дивиться меню з фото й замовляє з телефона. Нічого встановлювати не треба.',
+      'Gość skanuje kod na stoliku, przegląda menu ze zdjęciami i zamawia z telefonu. Bez instalowania aplikacji.',
+    ),
+    tags: [
+      l('Web app', 'Вебзастосунок', 'Aplikacja webowa'),
+      l('QR menu', 'QR-меню', 'Menu QR'),
+      l('Ordering', 'Замовлення', 'Zamówienia'),
+    ],
     image: 'previews/cafe.jpg',
     device: 'phone',
   },
 ]
 
 export const audiences = [
-  'Beauty salons',
-  'Barbershops',
-  'Cafés',
-  'Dental clinics',
-  'Car services',
-  'Tutors',
-  'Photographers',
-  'Fitness studios',
+  l('Beauty salons', 'Салони краси', 'Salony beauty'),
+  l('Barbershops', 'Барбершопи', 'Barbershopy'),
+  l('Cafés', 'Кав’ярні', 'Kawiarnie'),
+  l('Dental clinics', 'Стоматології', 'Gabinety dentystyczne'),
+  l('Car services', 'СТО', 'Warsztaty samochodowe'),
+  l('Tutors', 'Репетитори', 'Korepetytorzy'),
+  l('Photographers', 'Фотографи', 'Fotografowie'),
+  l('Fitness studios', 'Фітнес-студії', 'Studia fitness'),
 ]
 
-export type Price = { title: string; description: string; from: number; note?: string }
+export type Price = { title: Localized; description: Localized; from: number; note?: Localized }
 
 export const prices: Price[] = [
   {
-    title: 'Landing page',
-    description: 'One page that explains what you do, what it costs and how to book.',
-    from: 900,
+    title: l('Landing page', 'Лендінг', 'Landing page'),
+    description: l(
+      'One page that explains what you do, what it costs and how to book.',
+      'Одна сторінка: чим ви займаєтесь, скільки це коштує і як записатись.',
+      'Jedna strona: czym się zajmujesz, ile to kosztuje i jak się umówić.',
+    ),
+    from: 500,
   },
   {
-    title: 'Business website',
-    description: '4–6 pages: services, prices, gallery, contacts. Looks great on phones.',
-    from: 2000,
+    title: l('Business website', 'Сайт для бізнесу', 'Strona firmowa'),
+    description: l(
+      '4–6 pages: services, prices, gallery, contacts. Looks great on phones.',
+      '4–6 сторінок: послуги, ціни, галерея, контакти. Чудово виглядає на телефоні.',
+      '4–6 podstron: usługi, ceny, galeria, kontakt. Świetnie wygląda na telefonie.',
+    ),
+    from: 1200,
   },
   {
-    title: 'Simple bot',
-    description: 'Answers common questions and collects requests from your clients.',
-    from: 600,
+    title: l('Simple bot', 'Простий бот', 'Prosty bot'),
+    description: l(
+      'Answers common questions and collects requests from your clients.',
+      'Відповідає на типові питання та збирає заявки від клієнтів.',
+      'Odpowiada na typowe pytania i zbiera zgłoszenia od klientów.',
+    ),
+    from: 300,
   },
   {
-    title: 'Booking or payment bot',
-    description: 'Free time slots, reminders for clients, instant notifications for you.',
-    from: 1500,
-    note: 'Great for salons',
+    title: l('Booking or payment bot', 'Бот із записом або оплатою', 'Bot z rezerwacją lub płatnością'),
+    description: l(
+      'Free time slots, reminders for clients, instant notifications for you.',
+      'Вільні години, нагадування клієнтам, миттєві сповіщення вам.',
+      'Wolne terminy, przypomnienia dla klientów, natychmiastowe powiadomienia dla Ciebie.',
+    ),
+    from: 800,
+    note: l('Great for salons', 'Ідеально для салонів', 'Idealny dla salonów'),
   },
   {
-    title: 'Mobile app',
-    description: 'Android in Kotlin, or Android and iOS together in React Native.',
-    from: 5000,
+    title: l('Mobile app', 'Мобільний застосунок', 'Aplikacja mobilna'),
+    description: l(
+      'Android in Kotlin, or Android and iOS together in React Native.',
+      'Android на Kotlin або Android та iOS разом на React Native.',
+      'Android w Kotlinie albo Android i iOS razem w React Native.',
+    ),
+    from: 2500,
   },
   {
-    title: 'Fixes and improvements',
-    description: 'Bugs, new features, or a project someone else never finished.',
-    from: 150,
+    title: l('Fixes and improvements', 'Правки та доопрацювання', 'Poprawki i ulepszenia'),
+    description: l(
+      'Bugs, new features, or a project someone else never finished.',
+      'Баги, нові функції або проєкт, який хтось не закінчив.',
+      'Błędy, nowe funkcje albo projekt, którego ktoś nie dokończył.',
+    ),
+    from: 80,
   },
 ]
 
 export const process = [
-  { title: 'You write to me', description: 'A few sentences about your business and what you want to get.' },
-  { title: 'I send a price', description: 'You know the price and the date before any work begins.' },
-  { title: 'I build, you watch', description: '50% to start. You see early versions and tell me what to change.' },
-  { title: 'We launch', description: 'I hand over the finished work and show you how to use it. The other 50%.' },
+  {
+    title: l('You write to me', 'Ви пишете мені', 'Piszesz do mnie'),
+    description: l(
+      'A few sentences about your business and what you want to get.',
+      'Кілька речень про ваш бізнес і що ви хочете отримати.',
+      'Kilka zdań o Twojej firmie i o tym, czego oczekujesz.',
+    ),
+  },
+  {
+    title: l('I send a price', 'Я називаю ціну', 'Podaję cenę'),
+    description: l(
+      'You know the price and the date before any work begins.',
+      'Ціну й термін ви знаєте до початку роботи.',
+      'Cenę i termin znasz przed rozpoczęciem pracy.',
+    ),
+  },
+  {
+    title: l('I build, you watch', 'Я роблю, ви бачите', 'Ja buduję, Ty patrzysz'),
+    description: l(
+      '50% to start. You see early versions and tell me what to change.',
+      '50% на старті. Ви бачите ранні версії й кажете, що змінити.',
+      '50% na start. Widzisz wczesne wersje i mówisz, co zmienić.',
+    ),
+  },
+  {
+    title: l('We launch', 'Запускаємо', 'Uruchamiamy'),
+    description: l(
+      'I hand over the finished work and show you how to use it. The other 50%.',
+      'Я передаю готову роботу й показую, як нею користуватись. Решта 50%.',
+      'Przekazuję gotowy projekt i pokazuję, jak z niego korzystać. Pozostałe 50%.',
+    ),
+  },
 ]
 
 export const faq = [
   {
-    question: 'How long does a project take?',
-    answer: 'It depends on the size. You get a date together with the price, before we start.',
+    question: l('How long does a project take?', 'Скільки триває проєкт?', 'Ile trwa projekt?'),
+    answer: l(
+      'It depends on the size. You get a date together with the price, before we start.',
+      'Залежить від розміру. Дату ви дізнаєтесь разом із ціною, до початку роботи.',
+      'To zależy od wielkości projektu. Termin poznasz razem z ceną, przed startem.',
+    ),
   },
   {
-    question: 'Do I need my own domain and hosting?',
-    answer:
+    question: l(
+      'Do I need my own domain and hosting?',
+      'Чи потрібні мені свій домен і хостинг?',
+      'Czy potrzebuję własnej domeny i hostingu?',
+    ),
+    answer: l(
       'If you have them, great. If not, I will help you choose and set them up. A domain is paid to the registrar, usually once a year.',
+      'Якщо є, чудово. Якщо ні, допоможу обрати й налаштувати. Домен оплачується реєстратору, зазвичай раз на рік.',
+      'Jeśli je masz, świetnie. Jeśli nie, pomogę je wybrać i skonfigurować. Domenę opłaca się u rejestratora, zwykle raz w roku.',
+    ),
   },
   {
-    question: 'Can I change texts and prices myself?',
-    answer: 'We decide that at the start. I can build the site so the things you change often are easy to edit.',
+    question: l(
+      'Can I change texts and prices myself?',
+      'Чи зможу я самостійно змінювати тексти й ціни?',
+      'Czy mogę samodzielnie zmieniać teksty i ceny?',
+    ),
+    answer: l(
+      'We decide that at the start. I can build the site so the things you change often are easy to edit.',
+      'Це обговорюємо на старті. Я можу зробити сайт так, щоб те, що ви змінюєте часто, було легко редагувати.',
+      'Ustalamy to na początku. Mogę zbudować stronę tak, żeby rzeczy, które często zmieniasz, łatwo się edytowało.',
+    ),
   },
   {
-    question: 'How does payment work?',
-    answer: '50% to start and 50% when the work is finished. Nothing is hidden, the price you hear is the price you pay.',
+    question: l('How does payment work?', 'Як відбувається оплата?', 'Jak wygląda płatność?'),
+    answer: l(
+      '50% to start and 50% when the work is finished. Nothing is hidden, the price you hear is the price you pay.',
+      '50% на старті й 50% після завершення роботи. Нічого прихованого: ціна, яку ви почули, і є ціною.',
+      '50% na start i 50% po zakończeniu pracy. Bez ukrytych kosztów: cena, którą słyszysz, to cena, którą płacisz.',
+    ),
   },
 ]

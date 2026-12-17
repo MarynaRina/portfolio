@@ -93,7 +93,7 @@ export function Salon() {
   return (
     <>
       <DemoBar />
-      <div className="salon">
+      <div className="salon" lang="en">
         <header className="salon-nav">
           <span className="salon-logo">lumi</span>
           <nav>
