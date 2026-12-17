@@ -1,20 +1,21 @@
 import { useState } from 'react'
+import { asset } from '../assets'
 import { DemoBar } from '../components/DemoBar'
-import { l, type Localized } from '../i18n'
-import { useApp } from '../navigation'
 
-type Service = { title: Localized; minutes: number; price: number }
+type Service = { title: string; description: string; minutes: number; price: number }
 
 const services: Service[] = [
-  { title: l('Манікюр гібридний', 'Manicure hybrydowy'), minutes: 90, price: 140 },
-  { title: l('Педикюр', 'Pedicure'), minutes: 75, price: 160 },
-  { title: l('Корекція брів', 'Regulacja brwi'), minutes: 30, price: 60 },
-  { title: l('Ламінування брів', 'Laminacja brwi'), minutes: 60, price: 150 },
-  { title: l('Чистка обличчя', 'Oczyszczanie twarzy'), minutes: 75, price: 220 },
-  { title: l('Ламінування вій', 'Lifting rzęs'), minutes: 60, price: 170 },
+  { title: 'Hybrid manicure', description: 'Shaping, cuticle care and long-lasting colour', minutes: 90, price: 140 },
+  { title: 'Pedicure', description: 'Classic care with a relaxing foot massage', minutes: 75, price: 160 },
+  { title: 'Brow shaping', description: 'Precise shape that suits your face', minutes: 30, price: 60 },
+  { title: 'Brow lamination', description: 'Fuller, groomed brows for up to six weeks', minutes: 60, price: 150 },
+  { title: 'Facial cleansing', description: 'Deep cleansing with a calming mask', minutes: 75, price: 220 },
+  { title: 'Lash lift', description: 'Natural curl and lift, no extensions needed', minutes: 60, price: 170 },
 ]
 
 const times = ['10:00', '11:30', '13:00', '14:30', '16:00', '17:30']
+
+const gallery = ['salon-nails', 'salon-manicure', 'salon-art']
 
 type Form = { service: Service | null; date: string; time: string; name: string; phone: string }
 
@@ -22,12 +23,12 @@ type Field = keyof Form
 
 const emptyForm: Form = { service: null, date: '', time: '', name: '', phone: '' }
 
-const errorMessages: Record<Field, Localized> = {
-  service: l('Оберіть послугу', 'Wybierz usługę'),
-  date: l('Оберіть дату, не раніше сьогодні', 'Wybierz datę, nie wcześniej niż dzisiaj'),
-  time: l('Оберіть час', 'Wybierz godzinę'),
-  name: l('Напишіть ім’я', 'Wpisz imię'),
-  phone: l('Вкажіть номер, мінімум 9 цифр', 'Podaj numer, minimum 9 cyfr'),
+const errorMessages: Record<Field, string> = {
+  service: 'Choose a service',
+  date: 'Pick a date, today or later',
+  time: 'Pick a time',
+  name: 'Enter your name',
+  phone: 'Enter a phone number, at least 9 digits',
 }
 
 function currentDate() {
@@ -35,6 +36,14 @@ function currentDate() {
   const month = String(now.getMonth() + 1).padStart(2, '0')
   const day = String(now.getDate()).padStart(2, '0')
   return `${now.getFullYear()}-${month}-${day}`
+}
+
+function formatDate(iso: string) {
+  return new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  })
 }
 
 function validate(form: Form, today: string): Set<Field> {
@@ -47,12 +56,11 @@ function validate(form: Form, today: string): Set<Field> {
   return errors
 }
 
-function scrollToBooking() {
-  document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' })
+function scrollToId(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 }
 
 export function Salon() {
-  const { t } = useApp()
   const [form, setForm] = useState(emptyForm)
   const [errors, setErrors] = useState<Set<Field>>(new Set())
   const [submitted, setSubmitted] = useState(false)
@@ -75,10 +83,10 @@ export function Salon() {
     setSubmitted(false)
   }
 
-  const fieldTitle = (field: Field, title: Localized) => (
-    <div className="salon-field">
-      <span>{t(title)}</span>
-      {errors.has(field) && <span className="salon-error">{t(errorMessages[field])}</span>}
+  const label = (field: Field, title: string) => (
+    <div className="salon-label">
+      <span>{title}</span>
+      {errors.has(field) && <span className="salon-error">{errorMessages[field]}</span>}
     </div>
   )
 
@@ -86,134 +94,183 @@ export function Salon() {
     <>
       <DemoBar />
       <div className="salon">
+        <header className="salon-nav">
+          <span className="salon-logo">lumi</span>
+          <nav>
+            <button onClick={() => scrollToId('salon-services')}>Services</button>
+            <button onClick={() => scrollToId('salon-gallery')}>Gallery</button>
+            <button onClick={() => scrollToId('booking')}>Book</button>
+          </nav>
+          <button className="salon-pill" onClick={() => scrollToId('booking')}>
+            Book now
+          </button>
+        </header>
+
         <section className="salon-hero">
           <div className="salon-hero-copy">
-            <span className="salon-logo">lumi studio</span>
-            <h1>{t(l('Час тільки для вас', 'Czas tylko dla Ciebie'))}</h1>
+            <span className="salon-eyebrow">Beauty studio · Wrocław</span>
+            <h1>
+              Time that is <em>just for you.</em>
+            </h1>
             <p>
-              {t(
-                l(
-                  'Манікюр, брови та догляд за обличчям у центрі Вроцлава. Запис онлайн за хвилину.',
-                  'Manicure, brwi i pielęgnacja twarzy w centrum Wrocławia. Rezerwacja online w minutę.',
-                ),
-              )}
+              Manicure, brows and facial care in the heart of Wrocław. Pick a time online and we will take care of
+              the rest.
             </p>
-            <button className="salon-button" onClick={scrollToBooking}>
-              {t(l('Записатись', 'Umów wizytę'))}
-            </button>
+            <div className="salon-actions">
+              <button className="salon-button" onClick={() => scrollToId('booking')}>
+                Book a visit
+              </button>
+              <button className="salon-link" onClick={() => scrollToId('salon-services')}>
+                See services →
+              </button>
+            </div>
+            <dl className="salon-facts">
+              <div>
+                <dt>Open daily</dt>
+                <dd>10:00 – 19:00</dd>
+              </div>
+              <div>
+                <dt>Where</dt>
+                <dd>Old Town, Wrocław</dd>
+              </div>
+            </dl>
           </div>
-          <div className="salon-arch">
-            <span className="salon-sun" />
-            <span className="salon-spark">✦</span>
-            <span className="salon-spark second">✦</span>
+          <div className="salon-hero-visual">
+            <img src={asset('photos/salon-hero.jpg')} alt="Facial treatment at Lumi Studio" />
+            <div className="salon-float">
+              <span>Next free slot</span>
+              <b>Today, 14:30</b>
+            </div>
           </div>
         </section>
 
-        <section className="salon-section">
-          <h2>{t(l('Послуги', 'Usługi'))}</h2>
+        <section className="salon-section" id="salon-services">
+          <h2>
+            Our <em>services</em>
+          </h2>
           <div className="salon-services">
             {services.map((service) => (
               <button
-                key={service.title.uk}
+                key={service.title}
                 className="salon-service"
                 onClick={() => {
                   edit('service', service)
                   setSubmitted(false)
-                  scrollToBooking()
+                  scrollToId('booking')
                 }}
               >
-                <span className="salon-service-title">{t(service.title)}</span>
-                <span className="salon-service-meta">
-                  {service.minutes} {t(l('хв', 'min'))}
+                <span className="salon-service-top">
+                  <span className="salon-service-title">{service.title}</span>
+                  <span className="salon-service-price">{service.price} zł</span>
                 </span>
-                <span className="salon-service-price">{service.price} zł</span>
+                <span className="salon-service-text">{service.description}</span>
+                <span className="salon-service-meta">{service.minutes} min · Book →</span>
               </button>
             ))}
           </div>
         </section>
 
-        <section className="salon-section" id="booking">
-          <h2>{t(l('Онлайн-запис', 'Rezerwacja online'))}</h2>
-          {submitted && form.service ? (
-            <div className="salon-card salon-success">
-              <span className="salon-success-icon">✓</span>
-              <h3>{t(l(`Дякуємо, ${form.name}!`, `Dziękujemy, ${form.name}!`))}</h3>
-              <p>
-                {t(form.service.title)} · {form.date} · {form.time}
-              </p>
-              <p className="salon-note">
-                {t(
-                  l(
-                    'Це демо, заявка нікуди не відправилась. На справжньому сайті вона прийшла б власнику в телеграм або на пошту.',
-                    'To demo, zgłoszenie nigdzie nie zostało wysłane. Na prawdziwej stronie trafiłoby do właściciela na Telegram lub e-mail.',
-                  ),
-                )}
-              </p>
-              <button className="salon-button" onClick={reset}>
-                {t(l('Ще один запис', 'Kolejna rezerwacja'))}
-              </button>
-            </div>
-          ) : (
-            <div className="salon-card">
-              {fieldTitle('service', l('Послуга', 'Usługa'))}
-              <div className="salon-chips">
-                {services.map((service) => (
-                  <button
-                    key={service.title.uk}
-                    className={service === form.service ? 'salon-chip active' : 'salon-chip'}
-                    onClick={() => edit('service', service)}
-                  >
-                    {t(service.title)}
-                  </button>
-                ))}
-              </div>
-
-              {fieldTitle('date', l('Дата', 'Data'))}
-              <input
-                className="salon-input"
-                type="date"
-                min={today}
-                value={form.date}
-                onChange={(event) => edit('date', event.target.value)}
-              />
-
-              {fieldTitle('time', l('Час', 'Godzina'))}
-              <div className="salon-chips">
-                {times.map((time) => (
-                  <button
-                    key={time}
-                    className={time === form.time ? 'salon-chip active' : 'salon-chip'}
-                    onClick={() => edit('time', time)}
-                  >
-                    {time}
-                  </button>
-                ))}
-              </div>
-
-              {fieldTitle('name', l('Ім’я', 'Imię'))}
-              <input
-                className="salon-input"
-                type="text"
-                placeholder={t(l('Оля', 'Ola'))}
-                value={form.name}
-                onChange={(event) => edit('name', event.target.value)}
-              />
-
-              {fieldTitle('phone', l('Телефон', 'Telefon'))}
-              <input
-                className="salon-input"
-                type="tel"
-                placeholder="+48 000 000 000"
-                value={form.phone}
-                onChange={(event) => edit('phone', event.target.value)}
-              />
-
-              <button className="salon-button salon-submit" onClick={submit}>
-                {t(l('Записатись', 'Umów wizytę'))}
-              </button>
-            </div>
-          )}
+        <section className="salon-gallery" id="salon-gallery">
+          {gallery.map((name) => (
+            <img key={name} src={asset(`photos/${name}.jpg`)} alt="Nail art at Lumi Studio" loading="lazy" />
+          ))}
         </section>
+
+        <section className="salon-section" id="booking">
+          <h2>
+            Book your <em>visit</em>
+          </h2>
+          <div className="salon-booking">
+            <img className="salon-booking-photo" src={asset('photos/salon-booking.jpg')} alt="" loading="lazy" />
+            {submitted && form.service ? (
+              <div className="salon-card salon-success">
+                <span className="salon-success-icon">✓</span>
+                <h3>Thank you, {form.name}!</h3>
+                <p className="salon-summary">
+                  {form.service.title}
+                  <br />
+                  {formatDate(form.date)} at {form.time}
+                </p>
+                <p className="salon-note">
+                  This is a demo, so nothing was sent. On a real website the request would reach the owner on
+                  Telegram or by email.
+                </p>
+                <button className="salon-button" onClick={reset}>
+                  Book another visit
+                </button>
+              </div>
+            ) : (
+              <div className="salon-card">
+                {label('service', 'Service')}
+                <div className="salon-chips">
+                  {services.map((service) => (
+                    <button
+                      key={service.title}
+                      className={service === form.service ? 'salon-chip active' : 'salon-chip'}
+                      onClick={() => edit('service', service)}
+                    >
+                      {service.title}
+                    </button>
+                  ))}
+                </div>
+
+                {label('date', 'Date')}
+                <input
+                  className="salon-input"
+                  type="date"
+                  min={today}
+                  value={form.date}
+                  onChange={(event) => edit('date', event.target.value)}
+                />
+
+                {label('time', 'Time')}
+                <div className="salon-chips">
+                  {times.map((time) => (
+                    <button
+                      key={time}
+                      className={time === form.time ? 'salon-chip active' : 'salon-chip'}
+                      onClick={() => edit('time', time)}
+                    >
+                      {time}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="salon-pair">
+                  <div>
+                    {label('name', 'Name')}
+                    <input
+                      className="salon-input"
+                      type="text"
+                      placeholder="Anna"
+                      value={form.name}
+                      onChange={(event) => edit('name', event.target.value)}
+                    />
+                  </div>
+                  <div>
+                    {label('phone', 'Phone')}
+                    <input
+                      className="salon-input"
+                      type="tel"
+                      placeholder="+48 000 000 000"
+                      value={form.phone}
+                      onChange={(event) => edit('phone', event.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <button className="salon-button salon-submit" onClick={submit}>
+                  Confirm booking
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+
+        <footer className="salon-footer">
+          <span className="salon-logo">lumi</span>
+          <span>Open daily 10:00 – 19:00 · Old Town, Wrocław</span>
+        </footer>
       </div>
     </>
   )

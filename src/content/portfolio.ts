@@ -1,4 +1,3 @@
-import { l } from '../i18n'
 import type { Page } from '../navigation'
 
 export const contacts = {
@@ -6,102 +5,119 @@ export const contacts = {
   whatsapp: '',
 }
 
-export const prices = [
-  {
-    title: l('Лендінг', 'Landing page'),
-    description: l(
-      'Одна сторінка: хто ви, що робите, скільки коштує, як записатись',
-      'Jedna strona: kim jesteś, co robisz, ile to kosztuje, jak się umówić',
-    ),
-    from: 900,
-  },
-  {
-    title: l('Сайт на 4–6 сторінок', 'Strona firmowa, 4–6 podstron'),
-    description: l(
-      'Послуги, ціни, галерея, контакти, версія для телефона',
-      'Usługi, ceny, galeria, kontakt, wersja na telefon',
-    ),
-    from: 2000,
-  },
-  {
-    title: l('Простий бот', 'Prosty bot'),
-    description: l(
-      'Відповідає на часті питання та приймає заявки',
-      'Odpowiada na częste pytania i przyjmuje zgłoszenia',
-    ),
-    from: 600,
-  },
-  {
-    title: l('Бот із записом або оплатою', 'Bot z rezerwacją lub płatnością'),
-    description: l(
-      'Вільні години, нагадування клієнтам, сповіщення власнику',
-      'Wolne terminy, przypomnienia dla klientów, powiadomienia dla właściciela',
-    ),
-    from: 1500,
-  },
-  {
-    title: l('Мобільний застосунок', 'Aplikacja mobilna'),
-    description: l(
-      'Android на Kotlin або Android та iOS на React Native',
-      'Android w Kotlinie albo Android i iOS w React Native',
-    ),
-    from: 5000,
-  },
-  {
-    title: l('Виправити або доробити', 'Poprawki i naprawa błędów'),
-    description: l(
-      'Баги, нові функції, сайт або застосунок, який хтось не закінчив',
-      'Błędy, nowe funkcje, strona lub aplikacja, której ktoś nie dokończył',
-    ),
-    from: 150,
-  },
-]
+export type WorkItem = {
+  page: Exclude<Page, 'home'>
+  name: string
+  kind: string
+  description: string
+  tags: string[]
+  image: string
+  device: 'browser' | 'phone'
+}
 
-export const demos: { page: Page; name: string; title: ReturnType<typeof l>; description: ReturnType<typeof l> }[] = [
+export const work: WorkItem[] = [
   {
     page: 'salon',
     name: 'Lumi Studio',
-    title: l('Сайт б’юті-салону', 'Strona salonu beauty'),
-    description: l(
-      'Послуги, ціни та онлайн-запис на зручний час.',
-      'Usługi, ceny i rezerwacja online na wygodną godzinę.',
-    ),
+    kind: 'Beauty salon website',
+    description:
+      'Services, prices, a gallery and online booking. Clients pick a time themselves instead of texting back and forth.',
+    tags: ['Website', 'Online booking', 'Mobile-first'],
+    image: 'previews/salon.jpg',
+    device: 'browser',
   },
   {
     page: 'barber',
     name: 'Oskar Barber',
-    title: l('Бот для запису', 'Bot do rezerwacji'),
-    description: l(
-      'Клієнт записується в чаті, власник одразу бачить запис.',
-      'Klient umawia się na czacie, właściciel od razu widzi rezerwację.',
-    ),
+    kind: 'Booking bot',
+    description:
+      'A chat bot that books a haircut in a few taps and drops it straight into the owner’s schedule, day and night.',
+    tags: ['Telegram bot', 'Booking', 'Owner dashboard'],
+    image: 'previews/barber.jpg',
+    device: 'phone',
   },
   {
     page: 'cafe',
     name: 'Ziarno',
-    title: l('Меню для кав’ярні', 'Menu dla kawiarni'),
-    description: l(
-      'Гість сканує QR на столику й замовляє з телефона.',
-      'Gość skanuje QR na stoliku i zamawia z telefonu.',
-    ),
+    kind: 'QR menu for a café',
+    description:
+      'Guests scan a code on the table, browse the menu with photos and order from their phone. No app to install.',
+    tags: ['Web app', 'QR menu', 'Ordering'],
+    image: 'previews/cafe.jpg',
+    device: 'phone',
   },
 ]
 
-export const steps = [
+export const audiences = [
+  'Beauty salons',
+  'Barbershops',
+  'Cafés',
+  'Dental clinics',
+  'Car services',
+  'Tutors',
+  'Photographers',
+  'Fitness studios',
+]
+
+export type Price = { title: string; description: string; from: number; note?: string }
+
+export const prices: Price[] = [
   {
-    title: l('Ви пишете', 'Piszesz'),
-    description: l('Пара речень про бізнес і що хочете отримати.', 'Kilka zdań o firmie i o tym, czego potrzebujesz.'),
+    title: 'Landing page',
+    description: 'One page that explains what you do, what it costs and how to book.',
+    from: 900,
   },
   {
-    title: l('Я називаю ціну', 'Podaję cenę'),
-    description: l('Ціну та термін ви знаєте до початку роботи.', 'Cenę i termin znasz przed rozpoczęciem pracy.'),
+    title: 'Business website',
+    description: '4–6 pages: services, prices, gallery, contacts. Looks great on phones.',
+    from: 2000,
   },
   {
-    title: l('Роблю і показую', 'Robię i pokazuję'),
-    description: l('50% на старті. Бачите проміжні версії та правите.', '50% na start. Widzisz kolejne wersje i zgłaszasz poprawki.'),
+    title: 'Simple bot',
+    description: 'Answers common questions and collects requests from your clients.',
+    from: 600,
   },
   {
-    title: l('Запускаємо', 'Uruchamiamy'),
-    description: l('Здаю готове, пояснюю, як користуватись. Решта 50%.', 'Oddaję gotowy projekt i pokazuję, jak go używać. Pozostałe 50%.'),
+    title: 'Booking or payment bot',
+    description: 'Free time slots, reminders for clients, instant notifications for you.',
+    from: 1500,
+    note: 'Great for salons',
+  },
+  {
+    title: 'Mobile app',
+    description: 'Android in Kotlin, or Android and iOS together in React Native.',
+    from: 5000,
+  },
+  {
+    title: 'Fixes and improvements',
+    description: 'Bugs, new features, or a project someone else never finished.',
+    from: 150,
+  },
+]
+
+export const process = [
+  { title: 'You write to me', description: 'A few sentences about your business and what you want to get.' },
+  { title: 'I send a price', description: 'You know the price and the date before any work begins.' },
+  { title: 'I build, you watch', description: '50% to start. You see early versions and tell me what to change.' },
+  { title: 'We launch', description: 'I hand over the finished work and show you how to use it. The other 50%.' },
+]
+
+export const faq = [
+  {
+    question: 'How long does a project take?',
+    answer: 'It depends on the size. You get a date together with the price, before we start.',
+  },
+  {
+    question: 'Do I need my own domain and hosting?',
+    answer:
+      'If you have them, great. If not, I will help you choose and set them up. A domain is paid to the registrar, usually once a year.',
+  },
+  {
+    question: 'Can I change texts and prices myself?',
+    answer: 'We decide that at the start. I can build the site so the things you change often are easy to edit.',
+  },
+  {
+    question: 'How does payment work?',
+    answer: '50% to start and 50% when the work is finished. Nothing is hidden, the price you hear is the price you pay.',
   },
 ]

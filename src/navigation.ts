@@ -1,32 +1,27 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
-import { languages, type Language, type Localized } from './i18n'
 
 const pages = ['home', 'salon', 'barber', 'cafe'] as const
 
 export type Page = (typeof pages)[number]
 
-export type Anchor = 'demos' | 'prices' | 'contact'
+export type Anchor = 'work' | 'pricing' | 'process' | 'contact'
 
-type Location = { page: Page; language: Language }
+type Navigate = (page: Page, anchor?: Anchor) => void
 
-const titles: Record<Page, Localized> = {
-  home: { uk: 'Марина — сайти та боти', pl: 'Maryna — strony i boty' },
-  salon: { uk: 'Lumi Studio — демо', pl: 'Lumi Studio — demo' },
-  barber: { uk: 'Oskar Barber — демо', pl: 'Oskar Barber — demo' },
-  cafe: { uk: 'Ziarno — демо', pl: 'Ziarno — demo' },
+const titles: Record<Page, string> = {
+  home: 'Maryna — websites & bots for small businesses',
+  salon: 'Lumi Studio — demo',
+  barber: 'Oskar Barber — demo',
+  cafe: 'Ziarno — demo',
 }
 
-function readLocation(): Location {
-  const params = new URLSearchParams(window.location.search)
-  const page = pages.find((value) => value === params.get('page')) ?? 'home'
-  const language =
-    languages.find((value) => value === params.get('lang')) ??
-    (navigator.language.startsWith('pl') ? 'pl' : 'uk')
-  return { page, language }
+function readPage(): Page {
+  const value = new URLSearchParams(window.location.search).get('page')
+  return pages.find((page) => page === value) ?? 'home'
 }
 
-function buildQuery({ page, language }: Location) {
-  return `?${new URLSearchParams({ page, lang: language })}`
+function buildUrl(page: Page) {
+  return page === 'home' ? window.location.pathname : `?page=${page}`
 }
 
 export function scrollToAnchor(anchor: Anchor) {
@@ -34,62 +29,35 @@ export function scrollToAnchor(anchor: Anchor) {
 }
 
 export function useNavigation() {
-  const [location, setLocation] = useState(readLocation)
+  const [page, setPage] = useState(readPage)
   const [pendingAnchor, setPendingAnchor] = useState<Anchor | null>(null)
 
   useEffect(() => {
-    const onPopState = () => setLocation(readLocation())
+    const onPopState = () => setPage(readPage())
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
 
   useEffect(() => {
-    document.title = titles[location.page][location.language]
-    document.documentElement.lang = location.language
-  }, [location])
+    document.title = titles[page]
+  }, [page])
 
   useEffect(() => {
     if (!pendingAnchor) return
-    document.getElementById(pendingAnchor)?.scrollIntoView()
+    document.getElementById(pendingAnchor)?.scrollIntoView({ behavior: 'instant' })
     setPendingAnchor(null)
   }, [pendingAnchor])
 
-  const go = useCallback(
-    (page: Page, anchor?: Anchor) => {
-      const next = { page, language: location.language }
-      window.history.pushState(null, '', buildQuery(next))
-      setLocation(next)
-      if (anchor) setPendingAnchor(anchor)
-      else window.scrollTo(0, 0)
-    },
-    [location.language],
-  )
+  const go = useCallback<Navigate>((next, anchor) => {
+    window.history.pushState(null, '', buildUrl(next))
+    setPage(next)
+    if (anchor) setPendingAnchor(anchor)
+    else window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [])
 
-  const setLanguage = useCallback(
-    (language: Language) => {
-      const next = { page: location.page, language }
-      window.history.replaceState(null, '', buildQuery(next))
-      setLocation(next)
-    },
-    [location.page],
-  )
-
-  return { ...location, go, setLanguage }
+  return { page, go }
 }
 
-type AppContextValue = {
-  language: Language
-  go: (page: Page, anchor?: Anchor) => void
-  setLanguage: (language: Language) => void
-}
+export const NavigationContext = createContext<Navigate>(() => undefined)
 
-export const AppContext = createContext<AppContextValue>({
-  language: 'uk',
-  go: () => undefined,
-  setLanguage: () => undefined,
-})
-
-export function useApp() {
-  const context = useContext(AppContext)
-  return { ...context, t: (value: Localized) => value[context.language] }
-}
+export const useGo = () => useContext(NavigationContext)
