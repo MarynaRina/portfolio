@@ -59,10 +59,6 @@ export function Home() {
 
       <section className="hero container">
         <div className="hero-copy">
-          <span className="status">
-            <i />
-            {t(copy.status)}
-          </span>
           <h1>
             {t(copy.heroBefore)}
             <em>{t(copy.heroEmphasis)}</em>

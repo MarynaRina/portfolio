@@ -6,7 +6,6 @@ export const copy = {
   navProcess: l('Process', 'Процес', 'Proces'),
   navCta: l('Let’s talk', 'Написати', 'Napisz'),
 
-  status: l('Taking on new projects', 'Беру нові проєкти', 'Przyjmuję nowe zlecenia'),
   heroBefore: l('Websites that turn visitors into ', 'Сайти, завдяки яким клієнти ', 'Strony, dzięki którym klienci '),
   heroEmphasis: l('booked clients.', 'записуються самі.', 'sami się zapisują.'),
   heroLead: l(
