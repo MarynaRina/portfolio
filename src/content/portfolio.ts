@@ -3,7 +3,7 @@ import type { Page } from '../navigation'
 
 export const contacts = {
   telegram: '@riinqq',
-  whatsapp: '',
+  whatsapp: '@riinqq',
 }
 
 export type WorkItem = {

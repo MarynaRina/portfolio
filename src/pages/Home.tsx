@@ -32,7 +32,8 @@ export function Home() {
   const { go, t } = useApp()
   useReveal()
   const telegram = contacts.telegram.replace(/^@/, '')
-  const whatsapp = contacts.whatsapp.replace(/\D/g, '')
+  const whatsappRaw = contacts.whatsapp.trim()
+  const whatsapp = /^[+\d\s()-]+$/.test(whatsappRaw) ? whatsappRaw.replace(/\D/g, '') : whatsappRaw.replace(/^@/, '')
 
   return (
     <div className="home">
