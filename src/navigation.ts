@@ -10,9 +10,9 @@ export type Anchor = 'work' | 'pricing' | 'process' | 'contact'
 type Navigate = (page: Page, anchor?: Anchor) => void
 
 const homeTitle = l(
-  'Maryna — websites & bots for small businesses',
-  'Марина — сайти та боти для малого бізнесу',
-  'Maryna — strony i boty dla małych firm',
+  'Velora — websites & bots for small businesses',
+  'Velora — сайти та боти для малого бізнесу',
+  'Velora — strony i boty dla małych firm',
 )
 
 const homeDescription = l(

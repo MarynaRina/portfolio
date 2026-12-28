@@ -1,32 +1,11 @@
 import { asset } from '../assets'
+import { Chevrons } from '../components/Chevrons'
 import { LanguageSwitch } from '../components/LanguageSwitch'
+import { Logo } from '../components/Logo'
 import { useReveal } from '../components/useReveal'
 import { copy } from '../content/copy'
-import { audiences, contacts, faq, prices, process, work, type WorkItem } from '../content/portfolio'
+import { audiences, contacts, faq, prices, process, work } from '../content/portfolio'
 import { scrollToAnchor, useApp } from '../navigation'
-
-function Visual({ item }: { item: WorkItem }) {
-  const { t } = useApp()
-  const alt = `${item.name} ${t(copy.previewAlt)}`
-  if (item.device === 'browser') {
-    return (
-      <div className="frame-browser">
-        <div className="frame-bar">
-          <i />
-          <i />
-          <i />
-          <span>{item.name}</span>
-        </div>
-        <img src={asset(item.image)} alt={alt} loading="lazy" />
-      </div>
-    )
-  }
-  return (
-    <div className="frame-phone">
-      <img src={asset(item.image)} alt={alt} loading="lazy" />
-    </div>
-  )
-}
 
 export function Home() {
   const { go, t } = useApp()
@@ -41,10 +20,10 @@ export function Home() {
         <div className="nav-inner">
           <button
             className="nav-logo"
-            aria-label="Maryna"
+            aria-label="Velora"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           >
-            m
+            <Logo />
           </button>
           <nav>
             <button onClick={() => scrollToAnchor('work')}>{t(copy.navWork)}</button>
@@ -59,6 +38,7 @@ export function Home() {
       </header>
 
       <section className="hero container">
+        <Chevrons className="hero-chevrons" />
         <div className="hero-copy">
           <h1>
             {t(copy.heroBefore)}
@@ -80,21 +60,7 @@ export function Home() {
           </ul>
         </div>
         <div className="hero-visual" aria-hidden="true">
-          <div className="mock-browser">
-            <div className="frame-bar">
-              <i />
-              <i />
-              <i />
-              <span>Lumi Studio</span>
-            </div>
-            <img src={asset('previews/salon.jpg')} alt="" />
-          </div>
-          <div className="mock-phone">
-            <img src={asset('previews/barber.jpg')} alt="" />
-          </div>
-          <div className="mock-chip">
-            <b>✓</b> {t(copy.chip)}
-          </div>
+          <img src={asset('renders/hero.webp')} width={2160} height={1360} alt="" />
         </div>
       </section>
 
@@ -103,7 +69,7 @@ export function Home() {
           {[...audiences, ...audiences].map((name, index) => (
             <span key={index}>
               {t(name)}
-              <b>✦</b>
+              <b />
             </span>
           ))}
         </div>
@@ -122,7 +88,13 @@ export function Home() {
           {work.map((item, index) => (
             <article key={item.page} className="work-card" data-reveal>
               <div className="work-visual" data-tone={item.page}>
-                <Visual item={item} />
+                <img
+                  src={asset(item.image)}
+                  width={item.width}
+                  height={item.height}
+                  alt={`${item.name} ${t(copy.previewAlt)}`}
+                  loading="lazy"
+                />
               </div>
               <div className="work-copy">
                 <span className="work-index">
@@ -135,7 +107,7 @@ export function Home() {
                     <li key={tag.en}>{t(tag)}</li>
                   ))}
                 </ul>
-                <button className="button button-dark" data-page={item.page} onClick={() => go(item.page)}>
+                <button className="button button-accent" data-page={item.page} onClick={() => go(item.page)}>
                   {t(copy.openDemo)} <span>↗</span>
                 </button>
               </div>
@@ -207,6 +179,8 @@ export function Home() {
       </section>
 
       <section className="contact container" id="contact" data-reveal>
+        <Chevrons className="contact-chevrons left" stretch />
+        <Chevrons className="contact-chevrons right" stretch />
         <h2>
           {t(copy.contactBefore)}
           <em>{t(copy.contactEmphasis)}</em>
@@ -214,7 +188,7 @@ export function Home() {
         <p>{t(copy.contactText)}</p>
         <div className="contact-actions">
           {telegram && (
-            <a className="button button-light" href={`https://t.me/${telegram}`} target="_blank" rel="noreferrer">
+            <a className="button button-accent" href={`https://t.me/${telegram}`} target="_blank" rel="noreferrer">
               {t(copy.telegramButton)}
             </a>
           )}
@@ -223,12 +197,18 @@ export function Home() {
               {t(copy.whatsappButton)}
             </a>
           )}
+          {contacts.facebook && (
+            <a className="button button-outline" href={contacts.facebook} target="_blank" rel="noreferrer">
+              {t(copy.facebookButton)}
+            </a>
+          )}
           {!telegram && !whatsapp && <span className="contact-soon">{t(copy.contactSoon)}</span>}
         </div>
       </section>
 
       <footer className="home-footer container">
-        <span>© 2026 {t(copy.footerName)}</span>
+        <Logo />
+        <span>© {new Date().getFullYear()} Velora</span>
       </footer>
     </div>
   )

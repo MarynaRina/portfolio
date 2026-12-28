@@ -4,6 +4,7 @@ import type { Page } from '../navigation'
 export const contacts = {
   telegram: '@riinqq',
   whatsapp: '@riinqq',
+  facebook: 'https://www.facebook.com/profile.php?id=61598161620452',
 }
 
 export type WorkItem = {
@@ -13,7 +14,8 @@ export type WorkItem = {
   description: Localized
   tags: Localized[]
   image: string
-  device: 'browser' | 'phone'
+  width: number
+  height: number
 }
 
 export const work: WorkItem[] = [
@@ -31,8 +33,9 @@ export const work: WorkItem[] = [
       l('Online booking', 'Онлайн-запис', 'Rezerwacja online'),
       l('Mobile-first', 'Для телефонів', 'Na telefony'),
     ],
-    image: 'previews/salon.jpg',
-    device: 'browser',
+    image: 'renders/salon.webp',
+    width: 1600,
+    height: 1200,
   },
   {
     page: 'barber',
@@ -48,8 +51,9 @@ export const work: WorkItem[] = [
       l('Booking', 'Запис', 'Rezerwacje'),
       l('Owner dashboard', 'Панель власника', 'Panel właściciela'),
     ],
-    image: 'previews/barber.jpg',
-    device: 'phone',
+    image: 'renders/barber.webp',
+    width: 1200,
+    height: 1200,
   },
   {
     page: 'cafe',
@@ -65,8 +69,9 @@ export const work: WorkItem[] = [
       l('QR menu', 'QR-меню', 'Menu QR'),
       l('Ordering', 'Замовлення', 'Zamówienia'),
     ],
-    image: 'previews/cafe.jpg',
-    device: 'phone',
+    image: 'renders/cafe.webp',
+    width: 1200,
+    height: 1200,
   },
 ]
 
@@ -143,7 +148,7 @@ export const prices: Price[] = [
 
 export const process = [
   {
-    title: l('You write to me', 'Ви пишете мені', 'Piszesz do mnie'),
+    title: l('You write to us', 'Ви пишете нам', 'Piszesz do nas'),
     description: l(
       'A few sentences about your business and what you want to get.',
       'Кілька речень про ваш бізнес і що ви хочете отримати.',
@@ -151,7 +156,7 @@ export const process = [
     ),
   },
   {
-    title: l('I send a price', 'Я називаю ціну', 'Podaję cenę'),
+    title: l('We send a price', 'Ми називаємо ціну', 'Podajemy cenę'),
     description: l(
       'You know the price and the date before any work begins.',
       'Ціну й термін ви знаєте до початку роботи.',
@@ -159,7 +164,7 @@ export const process = [
     ),
   },
   {
-    title: l('I build, you watch', 'Я роблю, ви бачите', 'Ja buduję, Ty patrzysz'),
+    title: l('We build, you watch', 'Ми робимо, ви бачите', 'My budujemy, Ty widzisz'),
     description: l(
       '50% to start. You see early versions and tell me what to change.',
       '50% на старті. Ви бачите ранні версії й кажете, що змінити.',
@@ -169,9 +174,9 @@ export const process = [
   {
     title: l('We launch', 'Запускаємо', 'Uruchamiamy'),
     description: l(
-      'I hand over the finished work and show you how to use it. The other 50%.',
-      'Я передаю готову роботу й показую, як нею користуватись. Решта 50%.',
-      'Przekazuję gotowy projekt i pokazuję, jak z niego korzystać. Pozostałe 50%.',
+      'We hand over the finished work and show you how to use it. The other 50%.',
+      'Ми передаємо готову роботу й показуємо, як нею користуватись. Решта 50%.',
+      'Przekazujemy gotowy projekt i pokazujemy, jak z niego korzystać. Pozostałe 50%.',
     ),
   },
 ]
@@ -192,9 +197,9 @@ export const faq = [
       'Czy potrzebuję własnej domeny i hostingu?',
     ),
     answer: l(
-      'If you have them, great. If not, I will help you choose and set them up. A domain is paid to the registrar, usually once a year.',
-      'Якщо є, чудово. Якщо ні, допоможу обрати й налаштувати. Домен оплачується реєстратору, зазвичай раз на рік.',
-      'Jeśli je masz, świetnie. Jeśli nie, pomogę je wybrać i skonfigurować. Domenę opłaca się u rejestratora, zwykle raz w roku.',
+      'If you have them, great. If not, we will help you choose and set them up. A domain is paid to the registrar, usually once a year.',
+      'Якщо є, чудово. Якщо ні, допоможемо обрати й налаштувати. Домен оплачується реєстратору, зазвичай раз на рік.',
+      'Jeśli je masz, świetnie. Jeśli nie, pomożemy je wybrać i skonfigurować. Domenę opłaca się u rejestratora, zwykle raz w roku.',
     ),
   },
   {
@@ -204,9 +209,9 @@ export const faq = [
       'Czy mogę samodzielnie zmieniać teksty i ceny?',
     ),
     answer: l(
-      'We decide that at the start. I can build the site so the things you change often are easy to edit.',
-      'Це обговорюємо на старті. Я можу зробити сайт так, щоб те, що ви змінюєте часто, було легко редагувати.',
-      'Ustalamy to na początku. Mogę zbudować stronę tak, żeby rzeczy, które często zmieniasz, łatwo się edytowało.',
+      'We decide that at the start. We can build the site so the things you change often are easy to edit.',
+      'Це обговорюємо на старті. Ми можемо зробити сайт так, щоб те, що ви змінюєте часто, було легко редагувати.',
+      'Ustalamy to na początku. Możemy zbudować stronę tak, żeby rzeczy, które często zmieniasz, łatwo się edytowało.',
     ),
   },
   {
